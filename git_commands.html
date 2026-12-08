@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Довідник команд Git</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e8e8e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #2980b9;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="SelezniovLab12-1.htm">Головна</a> |
+        <a href="register.html">Реєстрація</a> |
+        <a href="git_commands.html">Команди Git</a>
+    </nav>
+
+    <h1>Довідник команд Git</h1>
+
+    <h2>Створення репозиторію (Create a Repository)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Створити новий локальний репозиторій з нуля</td>
+            <td><code>git init</code></td>
+        </tr>
+        <tr>
+            <td>Завантажити існуючий репозиторій</td>
+            <td><code>git clone my_url</code></td>
+        </tr>
+    </table>
+
+    <h2>Огляд репозиторію (Observe your Repository)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Показати нові або змінені файли, які ще не закомічені</td>
+            <td><code>git status</code></td>
+        </tr>
+        <tr>
+            <td>Показати зміни у файлах, які ще не додані до індексу</td>
+            <td><code>git diff</code></td>
+        </tr>
+        <tr>
+            <td>Показати зміни у файлах, доданих до індексу</td>
+            <td><code>git diff --cached</code></td>
+        </tr>
+        <tr>
+            <td>Показати всі зміни (додані та недодані)</td>
+            <td><code>git diff HEAD</code></td>
+        </tr>
+        <tr>
+            <td>Показати зміни між двома комітами</td>
+            <td><code>git diff commit1 commit2</code></td>
+        </tr>
+        <tr>
+            <td>Показати дати змін та авторів для файлу</td>
+            <td><code>git blame [file]</code></td>
+        </tr>
+        <tr>
+            <td>Показати зміни для конкретного коміту та/або файлу</td>
+            <td><code>git show [commit]:[file]</code></td>
+        </tr>
+        <tr>
+            <td>Показати повну історію змін</td>
+            <td><code>git log</code></td>
+        </tr>
+        <tr>
+            <td>Показати історію змін для файлу/каталогу з різницею</td>
+            <td><code>git log -p [file/directory]</code></td>
+        </tr>
+    </table>
+
+    <h2>Робота з гілками (Working with Branches)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Показати всі локальні гілки</td>
+            <td><code>git branch</code></td>
+        </tr>
+        <tr>
+            <td>Показати всі гілки (локальні та віддалені)</td>
+            <td><code>git branch -av</code></td>
+        </tr>
+        <tr>
+            <td>Переключитися на гілку my_branch та оновити робочу директорію</td>
+            <td><code>git checkout my_branch</code></td>
+        </tr>
+        <tr>
+            <td>Створити нову гілку new_branch</td>
+            <td><code>git branch new_branch</code></td>
+        </tr>
+        <tr>
+            <td>Видалити гілку my_branch</td>
+            <td><code>git branch -d my_branch</code></td>
+        </tr>
+        <tr>
+            <td>Злити гілку branch_a у branch_b</td>
+            <td><code>git checkout branch_b<br>git merge branch_a</code></td>
+        </tr>
+        <tr>
+            <td>Позначити поточний коміт тегом</td>
+            <td><code>git tag my_tag</code></td>
+        </tr>
+    </table>
+
+    <h2>Внесення змін (Make a change)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Додати файл до індексу, готовий до коміту</td>
+            <td><code>git add [file]</code></td>
+        </tr>
+        <tr>
+            <td>Додати всі змінені файли до індексу</td>
+            <td><code>git add .</code></td>
+        </tr>
+        <tr>
+            <td>Закомітити всі файли з індексу</td>
+            <td><code>git commit -m "commit message"</code></td>
+        </tr>
+        <tr>
+            <td>Закомітити всі відстежувані файли</td>
+            <td><code>git commit -am "commit message"</code></td>
+        </tr>
+        <tr>
+            <td>Вилучити файл з індексу, зберігаючи зміни</td>
+            <td><code>git reset [file]</code></td>
+        </tr>
+        <tr>
+            <td>Скасувати всі зміни до останнього коміту</td>
+            <td><code>git reset --hard</code></td>
+        </tr>
+    </table>
+
+    <h2>Синхронізація (Synchronize)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Отримати останні зміни з origin (без злиття)</td>
+            <td><code>git fetch</code></td>
+        </tr>
+        <tr>
+            <td>Отримати останні зміни та злити їх</td>
+            <td><code>git pull</code></td>
+        </tr>
+        <tr>
+            <td>Отримати останні зміни та застосувати rebase</td>
+            <td><code>git pull --rebase</code></td>
+        </tr>
+        <tr>
+            <td>Відправити локальні зміни на origin</td>
+            <td><code>git push</code></td>
+        </tr>
+    </table>
+
+    <h2>Додатково (Finally!)</h2>
+    <table>
+        <tr>
+            <th>Опис дії</th>
+            <th>Команда</th>
+        </tr>
+        <tr>
+            <td>Якщо є сумніви, використовуйте довідку Git</td>
+            <td><code>git command --help</code></td>
+        </tr>
+        <tr>
+            <td>Офіційне навчання GitHub</td>
+            <td><a href="https://training.github.com/" target="_blank">https://training.github.com/</a></td>
+        </tr>
+    </table>
+
+</body>
+</html>
