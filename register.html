@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація користувача</title>
+    <!-- Підключаємо твій існуючий файл стилів -->
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <!-- Твій хедер (як на головній сторінці) -->
+    <header>
+        <h1>Мій особистий блог</h1>
+        <nav>
+            <a href="IvanennkoLab10-1.htm">Головна</a>
+            <a href="#">Вхід</a>
+            <a href="register.html">Реєстрація</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="register-form">
+            <h2>Реєстрація користувача</h2>
+            <form action="#" method="POST">
+                <label for="surname">Прізвище</label>
+                <input type="text" id="surname" name="surname" required>
+
+                <label for="name">Ім'я</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="login">Логін</label>
+                <input type="text" id="login" name="login" required>
+
+                <label for="group">Навчальна група</label>
+                <select id="group" name="group">
+                    <option value="281">281</option>
+                    <!-- Додай свої варіанти -->
+                </select>
+
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="password_confirm">Підтвердження паролю</label>
+                <input type="password" id="password_confirm" name="password_confirm" required>
+
+                <button type="submit">Зареєструватися</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Всі права захищені.</p>
+    </footer>
+</body>
+</html>
